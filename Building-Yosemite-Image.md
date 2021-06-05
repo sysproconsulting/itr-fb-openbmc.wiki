@@ -18,31 +18,30 @@ SANITY_TESTED_DISTROS ?= " \
             opensuse-42.2 \n \
             "
 ```
-
 ## Setup the Build Environment
 Instructions for Ubuntu 16.04 based build.
 
 ### OpenBMC Prerequisites
-```console
+```
 sudo apt-get update && sudo apt-get install -yy \
 gawk wget git-core diffstat unzip texinfo gcc-multilib \
 build-essential chrpath socat cpio python python3 python3-pip python3-pexpect \
 xz-utils debianutils iputils-ping
 ```
 ### Pull OpenBMC git repo and source environment
-```console
+```
 git clone https://github.com/JavierGalindoSysPro/itr-fb-openbmc.git
 ```
-```console
+```
 cd itr-fb-openbmc
 ```
-```console
+```
 ./sync_yocto.sh
 ```
-```console
+```
 source openbmc-init-build-env meta-facebook/meta-yosemite
 ```
-```console
+```
 bitbake yosemite-image
 ```
 ```
