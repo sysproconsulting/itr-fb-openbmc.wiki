@@ -88,7 +88,7 @@ u-boot.bin                                      zImage--4.1.51-r1-yosemite-20210
 u-boot-yosemite.bin                             zImage-yosemite.bin
 u-boot-yosemite-v2016.07-r0.bin
 ```
-## Flashing image to Yosemite BMC ##
+## Flashing image to Yosemite BMC
 Copy flash-yosemite-2021xxxx to the OpenBMC platform and run the following commands.
 ```console
 root@bmc-oob:~# cat /proc/mtd
