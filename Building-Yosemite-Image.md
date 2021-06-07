@@ -29,18 +29,22 @@ build-essential chrpath socat cpio python python3 python3-pip python3-pexpect \
 xz-utils debianutils iputils-ping
 ```
 ### Pull OpenBMC git repo and source environment
+Clone Facebook OpenBMC repo
 ```console
 git clone https://github.com/JavierGalindoSysPro/itr-fb-openbmc.git
 ```
 ```console
 cd itr-fb-openbmc
 ```
+Sync Yocto git repos
 ```console
 ./sync_yocto.sh
 ```
+Source Yosemite platform config.  This will create `build` directory and cd into the directory.
 ```console
 source openbmc-init-build-env meta-facebook/meta-yosemite
 ```
+Build Yosemite images / artifacts
 ```console
 bitbake yosemite-image
 ```
@@ -71,6 +75,40 @@ WARNING: No recipes available for:
   /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../common/recipes-extended/timezone/tzdata.bbappend
   /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../common/recipes-tpm2/tpm2-tools/tpm2-tools_3.2.0.bbappend
 ```
-Output images located here:
+Output images located here
 ```console
-
+user@build-dev:~# ls build/tmp/deploy/images/yosemite/
+fit-yosemite-20210601152521.itb                 yosemite-image-yosemite-20210601152521.rootfs.tar.gz
+fit-yosemite.itb                                yosemite-image-yosemite-20210601152521.testdata.json
+flash-yosemite                                  yosemite-image-yosemite.manifest
+flash-yosemite-20210601152521                   yosemite-image-yosemite.tar.gz
+modules--4.1.51-r1-yosemite-20210601152521.tgz  yosemite-image-yosemite.testdata.json
+modules-yosemite.tgz                            zImage
+u-boot.bin                                      zImage--4.1.51-r1-yosemite-20210601152521.bin
+u-boot-yosemite.bin                             zImage-yosemite.bin
+u-boot-yosemite-v2016.07-r0.bin
+```
+## Flashing image to Yosemite BMC ##
+Copy flash-yosemite-2021XXXX to the OpenBMC platform and run the following commands.
+```console
+root@bmc-oob:~# cat /proc/mtd
+dev:    size   erasesize  name
+mtd0: 00060000 00010000 "u-boot"
+mtd1: 00020000 00010000 "env"
+mtd2: 01b80000 00010000 "fit"
+mtd3: 00400000 00010000 "data0"
+mtd4: 02000000 00010000 "flash0"
+mtd5: 00060000 00010000 "u-bootx"
+mtd6: 00020000 00010000 "envx"
+mtd7: 01b80000 00010000 "fitx"
+mtd8: 00400000 00010000 "datax"
+mtd9: 02000000 00010000 "flash1"
+```
+Copy flash to flash-0
+```console
+flashcp -v flash-yosemite-20210203151210 /dev/mtd4
+```
+Copy flash to backup flash-1
+```console
+flashcp -v flash-yosemite-20210203151210 /dev/mtd9
+```
