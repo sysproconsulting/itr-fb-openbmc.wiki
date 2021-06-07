@@ -1,5 +1,5 @@
 ## Supported Distros by Yocto Rocko
-```
+```console
 SANITY_TESTED_DISTROS ?= " \
             poky-2.2 \n \
             poky-2.3 \n \
@@ -22,35 +22,29 @@ SANITY_TESTED_DISTROS ?= " \
 Instructions for Ubuntu 16.04 based build.
 
 ### OpenBMC Prerequisites
-```
+```console
 sudo apt-get update && sudo apt-get install -yy \
 gawk wget git-core diffstat unzip texinfo gcc-multilib \
 build-essential chrpath socat cpio python python3 python3-pip python3-pexpect \
 xz-utils debianutils iputils-ping
 ```
 ### Pull OpenBMC git repo and source environment
-```
+```console
 git clone https://github.com/JavierGalindoSysPro/itr-fb-openbmc.git
 ```
-```
+```console
 cd itr-fb-openbmc
 ```
-```
+```console
 ./sync_yocto.sh
 ```
-```
+```console
 source openbmc-init-build-env meta-facebook/meta-yosemite
 ```
-```
+```console
 bitbake yosemite-image
 ```
-```
-WARNING: /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../meta-facebook/recipes-utils/mac-util/mac-util_0.1.bb: Unable to get checksum for mac-util SRC_URI entry eeprom.h: file could not be found
-WARNING: No recipes available for:
-  /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../common/recipes-extended/timezone/tzdata.bbappend
-  /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../common/recipes-tpm2/tpm2-tools/tpm2-tools_3.2.0.bbappend
-```
-
+Build configuration sample output (TAG: v0.8.0)
 ```console
 Build Configuration:
 BB_VERSION           = "1.36.0"
@@ -69,3 +63,14 @@ meta-oe
 meta-networking
 meta-python          = "HEAD:eae996301d9c097bcbeb8046f08041dc82bb62f8"
 ```
+Build warnings that can be ignored for Yosemite Rocko-based build
+```console
+WARNING: /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../meta-facebook/recipes-utils/mac-util/mac-util_0.1.bb: 
+    Unable to get checksum for mac-util SRC_URI entry eeprom.h: file could not be found
+WARNING: No recipes available for:
+  /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../common/recipes-extended/timezone/tzdata.bbappend
+  /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../common/recipes-tpm2/tpm2-tools/tpm2-tools_3.2.0.bbappend
+```
+Output images located here:
+```console
+
