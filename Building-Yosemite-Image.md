@@ -104,11 +104,11 @@ mtd7: 01b80000 00010000 "fitx"
 mtd8: 00400000 00010000 "datax"
 mtd9: 02000000 00010000 "flash1"
 ```
-Copy flash to flash-0
+Copy flash image to flash-0
 ```console
 flashcp -v flash-yosemite-2021xxxx /dev/mtd4
 ```
-Copy flash to backup flash-1
+Copy flash image to backup flash-1
 ```console
 flashcp -v flash-yosemite-2021xxxx /dev/mtd9
 ```
