@@ -232,3 +232,52 @@ Product Custom Data 1     : 19-000591
 Product Custom Data 2     : MP
 Product Custom Data 3     : ConnectX-4 Lx
 ```
+### Logging Utility
+```console
+root@bmc-oob:/usr/local/bin# log-util
+ERROR: RequiredError: fru is required
+OpenBMC System Event Log Management Utility
+Usage: log-util [OPTIONS] fru
+
+Positionals:
+  fru TEXT:{all,nic,slot1,slot2,slot3,slot4,spb,sys} REQUIRED
+
+Options:
+  -h,--help                   Print this help message and exit
+  --json Needs: --print       Print SEL(s) in JSON format
+[Option Group: Actions]
+  Actions possible on the SEL(s)
+  [Exactly 1 of the following options is required]
+  Options:
+    --print                     Print the SEL for the given FRU
+    --clear                     Clear SEL(s) of the given FRU
+
+root@bmc-oob:/usr/local/bin# log-util all --print
+2021 May 29 08:59:11 log-util: User cleared all logs
+0    all      2021-05-29 08:59:16    ipmid            : 1
+3    slot3    2021-05-29 08:59:16    sensord          ASSERT: SOC_Thermal_Trip discrete - raised - FRU: 3, num: 0x10, snr: SYSTEM_STATUS    val: 1
+1    slot1    2021-05-29 11:49:08    ipmid            SEL Entry: FRU: 1, Record: Unknown (0x00), Time: 2021-05-29 11:49:08, Sensor: Unknown (0x00), Event Data: (000000) Unknown Assertion
+1    slot1    2021-05-29 11:49:14    ipmid            SEL Entry: FRU: 1, Record: Unknown (0x00), Time: 2021-05-29 11:49:14, Sensor: Unknown (0x00), Event Data: (000000) Unknown Assertion
+1    slot1    2021-05-29 11:49:18    ipmid            SEL Entry: FRU: 1, Record: Unknown (0x00), Time: 2021-05-29 11:49:18, Sensor: Unknown (0x00), Event Data: (000000) Unknown Assertion
+3    slot3    2021-05-29 12:02:05    gpiod            FRU: 3, System powered ON
+3    slot3    2021-05-29 12:02:07    power-util       SERVER_POWER_ON successful for FRU: 3
+3    slot3    2021-05-29 12:09:16    sensord          ASSERT: Upper Critical threshold - raised - FRU: 3, num: 0x5 curr_val: 100.00 C, thresh_val: 98.00 C, snr: SOC Temp
+3    slot3    2021-05-29 12:09:36    sensord          ASSERT: Upper Critical threshold - raised - FRU: 3, num: 0x9 curr_val: 0.00 C, thresh_val: 0.00 C, snr: SOC Therm Margin
+3    slot3    2021-05-29 12:11:25    gpiod            FRU: 3, System powered OFF
+0    all      2021-05-29 17:23:57    ipmid            SEL Entry: FRU: 0, Record: Standard (0x02), Time: 2021-05-29 17:23:57, Sensor: Unknown (0xE2), Event Data: (A04880) Unknown Assertion
+1    slot1    2021-05-29 17:24:16    ipmid            SEL Entry: FRU: 1, Record: Standard (0x02), Time: 2021-05-29 17:24:16, Sensor: Unknown (0xE2), Event Data: (A04880) Unknown Assertion
+2    slot2    2021-05-29 17:41:03    ipmid            SEL Entry: FRU: 2, Record: Standard (0x02), Time: 2021-05-29 17:41:03, Sensor: ME_POWER_STATE (0x16), Event Data: (020000) POWER_OFF Assertion
+2    slot2    2021-05-29 17:42:01    ipmid            SEL Entry: FRU: 2, Record: Standard (0x02), Time: 2021-05-29 17:42:01, Sensor: ME_POWER_STATE (0x16), Event Data: (000000) RUNNING Assertion
+2    slot2    2021-05-29 18:16:04    ipmid            SEL Entry: FRU: 2, Record: Unknown (0x00), Time: 2021-05-29 18:16:04, Sensor: Unknown (0x00), Event Data: (000000) Unknown Assertion
+2    slot2    2021-05-29 18:16:05    ipmid            SEL Entry: FRU: 2, Record: Unknown (0x00), Time: 2021-05-29 18:16:05, Sensor: Unknown (0x00), Event Data: (000000) Unknown Assertion
+2    slot2    2021-05-29 18:16:06    ipmid            SEL Entry: FRU: 2, Record: Unknown (0x00), Time: 2021-05-29 18:16:06, Sensor: Unknown (0x00), Event Data: (000000) Unknown Assertion
+2    slot2    2021-05-29 18:16:06    ipmid            SEL Entry: FRU: 2, Record: Unknown (0x00), Time: 2021-05-29 18:16:06, Sensor: Unknown (0x00), Event Data: (000000) Unknown Assertion
+2    slot2    2021-05-29 18:25:55    gpiod            FRU: 2, System powered OFF
+2    slot2    2021-05-29 18:26:01    ipmid            SEL Entry: FRU: 2, Record: Standard (0x02), Time: 2021-05-29 18:26:01, Sensor: ME_POWER_STATE (0x16), Event Data: (000000) RUNNING Assertion
+2    slot2    2021-05-29 18:26:09    gpiod            FRU: 2, System powered ON
+
+root@bmc-oob:/usr/local/bin# log-util all --clear
+
+root@bmc-oob:/usr/local/bin# log-util all --print
+2021 Jun 07 12:32:44 log-util: User cleared all logs
+```
