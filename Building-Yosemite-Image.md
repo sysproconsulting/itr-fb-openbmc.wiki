@@ -50,3 +50,22 @@ WARNING: No recipes available for:
   /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../common/recipes-extended/timezone/tzdata.bbappend
   /home/jagalind/work/itr-fb-openbmc/yocto/rocko/poky/../../../common/recipes-tpm2/tpm2-tools/tpm2-tools_3.2.0.bbappend
 ```
+
+```console
+Build Configuration:
+BB_VERSION           = "1.36.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "ubuntu-16.04"
+TARGET_SYS           = "arm-fb-linux-gnueabi"
+MACHINE              = "yosemite"
+DISTRO               = "poky"
+DISTRO_VERSION       = "0.4"
+TUNE_FEATURES        = "arm armv5 thumb dsp"
+TARGET_FPU           = "soft"
+meta
+meta-poky
+meta-yocto-bsp       = "HEAD:5f660914cd7eec8117efccdf1eb29c466b4e74f7"
+meta-oe
+meta-networking
+meta-python          = "HEAD:eae996301d9c097bcbeb8046f08041dc82bb62f8"
+```
