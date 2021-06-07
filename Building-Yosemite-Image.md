@@ -89,7 +89,7 @@ u-boot-yosemite.bin                             zImage-yosemite.bin
 u-boot-yosemite-v2016.07-r0.bin
 ```
 ## Flashing image to Yosemite BMC ##
-Copy flash-yosemite-2021XXXX to the OpenBMC platform and run the following commands.
+Copy flash-yosemite-2021xxxx to the OpenBMC platform and run the following commands.
 ```console
 root@bmc-oob:~# cat /proc/mtd
 dev:    size   erasesize  name
@@ -106,9 +106,9 @@ mtd9: 02000000 00010000 "flash1"
 ```
 Copy flash to flash-0
 ```console
-flashcp -v flash-yosemite-20210203151210 /dev/mtd4
+flashcp -v flash-yosemite-2021xxxx /dev/mtd4
 ```
 Copy flash to backup flash-1
 ```console
-flashcp -v flash-yosemite-20210203151210 /dev/mtd9
+flashcp -v flash-yosemite-2021xxxx /dev/mtd9
 ```
