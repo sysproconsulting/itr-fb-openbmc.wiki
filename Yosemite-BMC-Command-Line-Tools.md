@@ -281,3 +281,14 @@ root@bmc-oob:/usr/local/bin# log-util all --clear
 root@bmc-oob:/usr/local/bin# log-util all --print
 2021 Jun 07 12:32:44 log-util: User cleared all logs
 ```
+
+### ME (Management Engine) Utility
+```console
+- Get device id by me-util with raw command
+root@bmc-oob:/usr/local/bin# me-util slot1 0x18 0x1
+50 01 03 03 02 21 57 01 00 06 0B 03 10 00 01
+
+- Get Host(ME) time by me-util with raw command
+root@bmc-oob:/usr/local/bin# me-util slot1 0x28 0x48
+94 6F E8 60
+```
