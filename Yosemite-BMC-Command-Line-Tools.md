@@ -307,3 +307,13 @@ root@bmc-oob:~# me-util slot1 0xb8 0xdf 0x57 0x01 0x00 0x01
 root@bmc-oob:~# me-util slot1 0xb8 0xdf 0x57 0x01 0x00 0x02
 57 01 00
 ```
+### Power Utility
+```console
+root@bmc-oob:# power-util
+Usage: power-util [ slot1, slot2, slot3, slot4 ] 
+[ status, graceful-shutdown, off, on, reset, cycle, 12V-off, 12V-on, 12V-cycle ]
+Usage: power-util sled-cycle
+
+root@bmc-oob:/usr/local/bin# power-util slot1 status
+Power status for fru 1 : ON
+```
