@@ -2,11 +2,11 @@
 
 ### Configuration Utility (SEL / Boot Order / FW versions / etc)
 ```console
-root@bmc-oob:/usr/local/bin# cfg-util --help
+root@bmc-oob:# cfg-util --help
 Usage: cfg-util <dump-all|key> <value>
        cfg-util --clear
 
-root@bmc-oob:/usr/local/bin# cfg-util dump-all
+root@bmc-oob:# cfg-util dump-all
 pwr_server1_last_state:on
 pwr_server2_last_state:on
 pwr_server3_last_state:off
@@ -42,7 +42,7 @@ slot4_boot_order:000209ffffff
 ```
 ### Fan Utility
 ```console
-root@bmc-oob:/usr/local/bin# fan-util --help
+root@bmc-oob:# fan-util --help
 Fan Util
 Usage: fan-util [OPTIONS] [SUBCOMMAND]
 
@@ -64,7 +64,7 @@ get
 
 get-drivers
 
-root@bmc-oob:/usr/local/bin# fan-util get
+root@bmc-oob:# fan-util get
 Fan 0 Speed: 1708 RPM (10%)
 Fan 1 Speed: 1712 RPM (10%)
 Fan Mode: Normal
@@ -72,15 +72,15 @@ FSCD Driver: linear_inlet(spb:sp_inlet_temp)
 Sensor Fail: None
 Fan Fail: None
 
-root@bmc-oob:/usr/local/bin# fan-util set 25 0
+root@bmc-oob:# fan-util set 25 0
 Setting Zone 0 speed to 25%
 
-root@bmc-oob:/usr/local/bin# fan-util set 25 1
+root@bmc-oob:# fan-util set 25 1
 Setting Zone 1 speed to 25%
 ```
 ### FRU Information Utility
 ```console
-root@bmc-oob:/usr/local/bin# fruid-util
+root@bmc-oob:# fruid-util
 Usage: fruid-util [ all, slot1, slot2, slot3, slot4, spb, nic ] [--json]
 Usage: fruid-util [ slot1, slot2, slot3, slot4, spb, nic ] [--dump | --write ] <file>
 Usage: fruid-util [ slot1, slot2, slot3, slot4, spb, nic ] --modify <field> <data> <file>
@@ -252,7 +252,7 @@ Options:
     --print                     Print the SEL for the given FRU
     --clear                     Clear SEL(s) of the given FRU
 
-root@bmc-oob:/usr/local/bin# log-util all --print
+root@bmc-oob:# log-util all --print
 2021 May 29 08:59:11 log-util: User cleared all logs
 0    all      2021-05-29 08:59:16    ipmid            : 1
 3    slot3    2021-05-29 08:59:16    sensord          ASSERT: SOC_Thermal_Trip discrete - raised - FRU: 3, num: 0x10, snr: SYSTEM_STATUS    val: 1
@@ -276,19 +276,22 @@ root@bmc-oob:/usr/local/bin# log-util all --print
 2    slot2    2021-05-29 18:26:01    ipmid            SEL Entry: FRU: 2, Record: Standard (0x02), Time: 2021-05-29 18:26:01, Sensor: ME_POWER_STATE (0x16), Event Data: (000000) RUNNING Assertion
 2    slot2    2021-05-29 18:26:09    gpiod            FRU: 2, System powered ON
 
-root@bmc-oob:/usr/local/bin# log-util all --clear
+root@bmc-oob:# log-util all --clear
 
-root@bmc-oob:/usr/local/bin# log-util all --print
+root@bmc-oob:# log-util all --print
 2021 Jun 07 12:32:44 log-util: User cleared all logs
 ```
 
 ### ME (Management Engine) Utility
 ```console
 - Get device id by me-util with raw command
-root@bmc-oob:/usr/local/bin# me-util slot1 0x18 0x1
+root@bmc-oob:# me-util slot1 0x18 0x1
 50 01 03 03 02 21 57 01 00 06 0B 03 10 00 01
 
 - Get Host(ME) time by me-util with raw command
-root@bmc-oob:/usr/local/bin# me-util slot1 0x28 0x48
+root@bmc-oob:# me-util slot1 0x28 0x48
 94 6F E8 60
+
+- Set Host(ME) reset by me-util with raw command
+root@bmc-oob:~# me-util slot1 0x18 0x02
 ```
