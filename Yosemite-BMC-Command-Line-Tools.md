@@ -120,7 +120,7 @@ Usage: fruid-util [ slot1, slot2, slot3, slot4, spb, nic ] --modify <field> <dat
                  PCD5 (Product Custom Data 5)
                  PCD6 (Product Custom Data 6)
 
-root@bmc-oob:/usr/local/bin# fruid-util all
+root@bmc-oob:# fruid-util all
 
 FRU Information           : MonoLake Board 1
 ---------------           : ------------------
@@ -234,7 +234,7 @@ Product Custom Data 3     : ConnectX-4 Lx
 ```
 ### Logging Utility
 ```console
-root@bmc-oob:/usr/local/bin# log-util
+root@bmc-oob:# log-util
 ERROR: RequiredError: fru is required
 OpenBMC System Event Log Management Utility
 Usage: log-util [OPTIONS] fru
@@ -291,6 +291,10 @@ root@bmc-oob:# me-util slot1 0x18 0x1
 - Get Host(ME) time by me-util with raw command
 root@bmc-oob:# me-util slot1 0x28 0x48
 94 6F E8 60
+
+- Get Host(ME) status by me-util with raw command
+root@bmc-oob:~# me-util slot1 0x18 0x4
+55 00
 
 - Set Host(ME) reset by me-util with raw command
 root@bmc-oob:~# me-util slot1 0x18 0x02
