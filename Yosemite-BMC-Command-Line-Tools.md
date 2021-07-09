@@ -284,18 +284,26 @@ root@bmc-oob:# log-util all --print
 
 ### ME (Management Engine) Utility
 ```console
-- Get device id by me-util with raw command
+- Get device id with raw command
 root@bmc-oob:# me-util slot1 0x18 0x1
 50 01 03 03 02 21 57 01 00 06 0B 03 10 00 01
 
-- Get Host(ME) time by me-util with raw command
+- Get Host(ME) time with raw command
 root@bmc-oob:# me-util slot1 0x28 0x48
 94 6F E8 60
 
-- Get Host(ME) status by me-util with raw command
+- Get Host(ME) status with raw command
 root@bmc-oob:~# me-util slot1 0x18 0x4
 55 00
 
-- Set Host(ME) reset by me-util with raw command
+- Set Host(ME) reset with raw command
 root@bmc-oob:~# me-util slot1 0x18 0x02
+
+- Set Host(ME) firmware in recovery mode with raw command
+root@bmc-oob:~# me-util slot1 0xb8 0xdf 0x57 0x01 0x00 0x01
+57 01 00
+
+- Set Host(ME) firmware in normal mode with raw command
+root@bmc-oob:~# me-util slot1 0xb8 0xdf 0x57 0x01 0x00 0x02
+57 01 00
 ```
