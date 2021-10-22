@@ -42,7 +42,7 @@ Sync Yocto git repos
 ```
 Source Yosemite platform config.  This will create `build` directory and cd into the directory.
 ```console
-source openbmc-init-build-env meta-facebook/meta-yosemite
+source openbmc-init-build-env yosemite
 ```
 Build Yosemite images / artifacts
 ```console
