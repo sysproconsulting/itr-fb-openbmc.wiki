@@ -695,3 +695,270 @@
   "Resources": []
 }
 ```
+
+```console
+❯ curl -s http://192.168.1.207:8080/api/sensors | jq
+{
+  "Information": {
+    "MB_VR_CPU1_VCCIN_TEMP": {
+      "value": "NA"
+    },
+    "MB_HSC_IN_POWER": {
+      "value": "12.00"
+    },
+    "MB_CPU1_DIMM_GRPC_TEMP": {
+      "value": "NA"
+    },
+    "MB_CPU0_TEMP": {
+      "value": "NA"
+    },
+    "MB_P3V3": {
+      "value": "NA"
+    },
+    "MEZZ_SENSOR_TEMP": {
+      "value": "53.00"
+    },
+    "MB_VR_CPU1_VDDQ_GRPD_VOLT": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VCCIN_VOLT": {
+      "value": "NA"
+    },
+    "MB_CPU0_DIMM_GRPA_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VDDQ_GRPD_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VCCIN_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VSA_VOLT": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VDDQ_GRPC_CURR": {
+      "value": "NA"
+    },
+    "MB_FAN0_TACH": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VDDQ_GRPC_TEMP": {
+      "value": "NA"
+    },
+    "MB_CONN_P12V_INA230_PWR": {
+      "value": "NA"
+    },
+    "MB_CPU0_DIMM_GRPB_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VDDQ_GRPB_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VCCIO_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VCCIO_CURR": {
+      "value": "NA"
+    },
+    "SYSTEM_AIRFLOW": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VDDQ_GRPA_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VCCIN_CURR": {
+      "value": "NA"
+    },
+    "MB_OUTLET_TEMP": {
+      "value": "24.00"
+    },
+    "MB_VR_CPU0_VSA_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VSA_TEMP": {
+      "value": "NA"
+    },
+    "MB_P3V_BAT": {
+      "value": "3.07"
+    },
+    "MB_CPU1_TJMAX": {
+      "value": "NA"
+    },
+    "MB_CPU0_THERM_MARGIN": {
+      "value": "NA"
+    },
+    "MB_P3V3_STBY": {
+      "value": "3.29"
+    },
+    "MB_VR_CPU0_VSA_CURR": {
+      "value": "NA"
+    },
+    "MB_VR_PCH_P1V05_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_PCH_PVNN_VOLT": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VDDQ_GRPB_VOLT": {
+      "value": "NA"
+    },
+    "MB_CONN_P12V_INA230_CURR": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VCCIO_TEMP": {
+      "value": "NA"
+    },
+    "MB_PCH_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VDDQ_GRPB_CURR": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VCCIO_CURR": {
+      "value": "NA"
+    },
+    "MB_OUTLET_REMOTE_TEMP": {
+      "value": "23.12"
+    },
+    "MB_P1V05": {
+      "value": "1.04"
+    },
+    "MB_VR_CPU1_VDDQ_GRPC_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VDDQ_GRPA_VOLT": {
+      "value": "NA"
+    },
+    "MB_PVNN_PCH_STBY": {
+      "value": "0.99"
+    },
+    "MB_VR_CPU1_VSA_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VCCIO_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VCCIN_TEMP": {
+      "value": "NA"
+    },
+    "MB_CPU0_PKG_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VCCIN_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_PCH_P1V05_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VCCIN_CURR": {
+      "value": "NA"
+    },
+    "MB_P5V": {
+      "value": "NA"
+    },
+    "MB_INLET_REMOTE_TEMP": {
+      "value": "28.04"
+    },
+    "MB_CONN_P12V_INA230_VOL": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VSA_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VDDQ_GRPD_CURR": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VCCIN_VOLT": {
+      "value": "NA"
+    },
+    "MB_HOST_BOOT_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_PCH_PVNN_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VDDQ_GRPA_TEMP": {
+      "value": "NA"
+    },
+    "MB_CPU0_TJMAX": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VCCIO_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_PCH_PVNN_CURR": {
+      "value": "NA"
+    },
+    "MB_P5V_STBY": {
+      "value": "4.95"
+    },
+    "MB_VR_CPU1_VSA_VOLT": {
+      "value": "NA"
+    },
+    "MB_VR_PCH_P1V05_VOLT": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VCCIO_VOLT": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VDDQ_GRPA_CURR": {
+      "value": "NA"
+    },
+    "MB_HSC_TEMP": {
+      "value": "21.90"
+    },
+    "MB_CPU1_PKG_POWER": {
+      "value": "NA"
+    },
+    "MB_INLET_TEMP": {
+      "value": "35.56"
+    },
+    "MB_CPU1_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_PCH_PVNN_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_CPU0_VDDQ_GRPB_TEMP": {
+      "value": "NA"
+    },
+    "MB_P12V": {
+      "value": "12.18"
+    },
+    "MB_CPU1_THERM_MARGIN": {
+      "value": "NA"
+    },
+    "MB_VR_PCH_P1V05_CURR": {
+      "value": "NA"
+    },
+    "MB_HSC_OUT_CURR": {
+      "value": "0.87"
+    },
+    "MB_HSC_IN_VOLT": {
+      "value": "12.22"
+    },
+    "MB_CPU1_DIMM_GRPD_TEMP": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VDDQ_GRPD_POWER": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VSA_CURR": {
+      "value": "NA"
+    },
+    "MB_FAN1_TACH": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VCCIO_VOLT": {
+      "value": "NA"
+    },
+    "MB_VR_CPU1_VDDQ_GRPC_VOLT": {
+      "value": "NA"
+    }
+  },
+  "Actions": [
+    "history-clear"
+  ],
+  "Resources": []
+}
+```
