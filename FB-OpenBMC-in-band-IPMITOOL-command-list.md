@@ -1,4 +1,4 @@
-# Known Working IPMITOOL commands
+# Known Working IPMITOOL commands (limited as out-of-band not supported and local commands provided)
 ## Event Logs
 | Command Format  | Description |
 | ------------- | :------------- |
