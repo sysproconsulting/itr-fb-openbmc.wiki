@@ -1,5 +1,5 @@
 ```console
-curl -s http://192.168.1.207:8080/api | jq
+❯ curl -s http://192.168.1.207:8080/api | jq
 {
   "Information": {
     "version": "v0.2",
@@ -18,7 +18,7 @@ curl -s http://192.168.1.207:8080/api | jq
 }
 ```
 ```console
-jagalind@DESKTOP-EHIRFN2:~/work$ curl -s http://192.168.1.207:8080/api/bmc | jq
+❯ curl -s curl -s http://192.168.1.207:8080/api/bmc | jq
 {
   "Information": {
     "load-1": "0.75",
